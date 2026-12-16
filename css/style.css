@@ -1,0 +1,43 @@
+:root {
+  --couleur-principale: #1e5aa0;
+  --couleur-fond: #fdfaf4;
+  --police: "Poppins", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: var(--police); font-size: 1rem; line-height: 1.6; color: #222; background-color: var(--couleur-fond); }
+h1, h2 { font-weight: 600; text-align: center; }
+a { color: var(--couleur-principale); text-decoration: none; transition: color 0.3s; }
+a:hover { color: #0b2f5c; }
+.entete { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto auto; align-items: center; padding: 1rem 5%; background-color: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.1); }
+nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+nav a::after { content: ""; display: block; height: 2px; background: var(--couleur-principale); transform: scaleX(0); transition: transform .3s; }
+nav a:hover::after { transform: scaleX(1); }
+.burger { display: none; }
+.banniere { position: relative; padding: 4rem 5%; color: #fff; background-image: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url("../images/banniere.png"); background-size: cover; border-radius: 12px; animation: apparition 1s ease-out; }
+@keyframes apparition { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.bouton { display: inline-block; padding: .6rem 1.2rem; border: 2px solid #fff; border-radius: 30px; color: #fff; }
+.cartes, .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; padding: 2rem 5%; }
+.carte { border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.08); transition: transform .3s; }
+.carte:hover { transform: scale(1.03); }
+img { max-width: 100%; height: auto; }
+table { width: 100%; border-collapse: collapse; }
+#horaires { padding: 2rem 5%; }
+th, td { padding: .5rem; border: 1px solid #ddd; }
+tbody tr:nth-child(even) { background-color: #f3f3f3; }
+input:focus, textarea:focus { outline: 2px solid var(--couleur-principale); }
+.erreur { color: #c0392b; font-size: .85rem; }
+.invalide { border: 2px solid #c0392b; }
+.valide { border: 2px solid #27ae60; }
+.accent { opacity: .8; }
+form { display: flex; flex-direction: column; max-width: 600px; margin: 0 auto; }
+.pied { padding: 2rem 5%; text-align: center; background-color: #222; color: #eee; }
+@media (max-width: 768px) {
+  .burger { display: block; }
+  nav ul { display: none; flex-direction: column; }
+  nav ul.ouvert { display: flex; }
+  #menu { position: absolute; top: 100%; right: 5%; background-color: #fff; }
+}
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  .cartes { grid-template-columns: 1fr; }
+}
